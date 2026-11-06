@@ -36,6 +36,7 @@ else
       compiler=intel
     fi
   fi
+  echo "Loading build.$target.$compiler"
   module load "build.$target.$compiler" > /dev/null
   module list
   set -x
