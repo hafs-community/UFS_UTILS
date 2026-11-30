@@ -6,11 +6,11 @@
 #   $2+ - Executable and its arguments
 #
 
-ACCOUNT=nesdis-rdo2
+ACCOUNT=infra-cpu
 QOS=batch
-PARTITION=xjet
+CLUSTER=c6
 
 NP=$1
 shift
 
-srun -A $ACCOUNT -p $PARTITION -q $QOS -n $NP $@
+srun -A $ACCOUNT -M $CLUSTER -q $QOS -t 0:01 -n $NP $@

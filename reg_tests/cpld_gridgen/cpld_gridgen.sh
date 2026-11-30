@@ -14,7 +14,6 @@ function edit_namelist {
 	-e "s/EDITSFILE/$EDITSFILE/g" \
 	-e "s/RESNAME/$RESNAME/g" \
 	-e "s/DO_MASKEDIT/$MASKEDIT/g" \
-	-e "s/DO_DEBUG/$DEBUG/g" \
 	-e "s/DO_POSTWGTS/$DO_POSTWGTS/g" \
 	-e "s/ATMRESLIST/$ATMRESLIST/g"
 }
@@ -50,6 +49,7 @@ check_results() {
                 fi
             fi
         done
+
         echo | tee -a $PATHRT/$REGRESSIONTEST_LOG
         # baseline creation run
     else
@@ -78,6 +78,10 @@ check_results() {
 
     if [[ $test_status == FAIL ]]; then
         echo "$TEST_NAME failed" >> $PATHRT/fail_test_$TEST_NAME
+        if [[ "$UPDATE_BASELINE" == "TRUE" ]]; then
+            source ${PATHTR}/reg_tests/get_hash.sh
+            ${PATHTR}/reg_tests/update_baseline.sh ${BASELINE_ROOT}/.. "${TEST_NAME}" $commit_num
+        fi
     fi
 }
 
@@ -90,7 +94,6 @@ cd $RUNDIR
 RESNAME=${RESNAME:-$1}
 TEST_NAME=$RESNAME
 ATMLIST=${ATMLIST:-$2}
-DEBUG=.false.
 MASKEDIT=.false.
 DO_POSTWGTS=.true.
 MOSAICDIR_PATH=${MOSAICDIR_PATH:-$PATHTR/fix/orog}

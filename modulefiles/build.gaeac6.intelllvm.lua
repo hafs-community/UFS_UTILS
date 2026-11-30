@@ -1,19 +1,22 @@
 help([[
-Load environment to compile UFS_UTILS on Jet using Intel LLVM
+Load environment to compile UFS_UTILS on Gaea C6 using IntelLLVM
 ]])
 
-hpss_ver=os.getenv("hpss_ver") or ""
-load(pathJoin("hpss", hpss_ver))
+prepend_path("MODULEPATH", "/usw/hpss/modulefiles")
+load("hsi")
 
-prepend_path("MODULEPATH", "/contrib/spack-stack/spack-stack-1.6.0/envs/fms-2024.01/install/modulefiles/Core")
+prepend_path("MODULEPATH", "/ncrc/proj/epic/spack-stack/c6/spack-stack-1.9.2/envs/ue-oneapi-2024.2.1/install/modulefiles/Core")
 
-stack_intel_ver=os.getenv("stack_intel_ver") or "2021.5.0"
-load(pathJoin("stack-intel", stack_intel_ver))
+stack_oneapi_ver=os.getenv("stack_oneapi_ver") or "2024.2.1"
+load(pathJoin("stack-oneapi", stack_oneapi_ver))
 
-stack_impi_ver=os.getenv("stack_impi_ver") or "2021.5.1"
-load(pathJoin("stack-intel-oneapi-mpi", stack_impi_ver))
+intel_oneapi_ver=os.getenv("intel_oneapi_ver") or "2024.2"
+load(pathJoin("intel-oneapi", intel_oneapi_ver))
 
-cmake_ver=os.getenv("cmake_ver") or "3.23.1"
+stack_cray_mpich_ver=os.getenv("stack_cray_mpich_ver") or "8.1.32"
+load(pathJoin("stack-cray-mpich", stack_cray_mpich_ver))
+
+cmake_ver=os.getenv("cmake_ver") or "3.27.9"
 load(pathJoin("cmake", cmake_ver))
 
 bacio_ver=os.getenv("bacio_ver") or "2.4.1"
@@ -22,7 +25,7 @@ load(pathJoin("bacio", bacio_ver))
 g2_ver=os.getenv("g2_ver") or "3.5.1"
 load(pathJoin("g2", g2_ver))
 
-ip_ver=os.getenv("ip_ver") or "4.3.0"
+ip_ver=os.getenv("ip_ver") or "5.1.0"
 load(pathJoin("ip", ip_ver))
 
 nemsio_ver=os.getenv("nemsio_ver") or "2.5.4"
@@ -34,11 +37,11 @@ load(pathJoin("sp", sp_ver))
 w3emc_ver=os.getenv("w3emc_ver") or "2.10.0"
 load(pathJoin("w3emc", w3emc_ver))
 
--- Uncomment when CHGRES_ALL is ON.
---sfcio_ver=os.getenv("sfcio_ver") or "1.4.1"
+-- Uncomment when CHGRES_ALL is ON
+--sfcio_ver=os.getenv("sfcio_ver") or "1.4.2"
 --load(pathJoin("sfcio", sfcio_ver))
 
-sigio_ver=os.getenv("sigio_ver") or "2.3.2"
+sigio_ver=os.getenv("sigio_ver") or "2.3.3"
 load(pathJoin("sigio", sigio_ver))
 
 zlib_ver=os.getenv("zlib_ver") or "1.2.13"
@@ -56,16 +59,11 @@ load(pathJoin("netcdf-fortran", netcdf_fortran_ver))
 nccmp_ver=os.getenv("nccmp_ver") or "1.9.0.1"
 load(pathJoin("nccmp", nccmp_ver))
 
-esmf_ver=os.getenv("esmf_ver") or "8.6.0"
+esmf_ver=os.getenv("esmf_ver") or "8.8.0"
 load(pathJoin("esmf", esmf_ver))
 
-nco_ver=os.getenv("nco_ver") or "5.0.6"
+nco_ver=os.getenv("nco_ver") or "5.2.4"
 load(pathJoin("nco", nco_ver))
 
-setenv("I_MPI_CC", "icx")
-setenv("I_MPI_F90", "ifx")
-
-setenv("CC", "mpiicc")
-setenv("FC", "mpiifort")
-
 whatis("Description: UFS_UTILS build environment")
+
