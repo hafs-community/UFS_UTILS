@@ -31,10 +31,9 @@ elif [[ -d /lfs/h1 ]] ; then
     target=wcoss2
     module reset
 elif [[ "$(hostname)" =~ "wcoss3" ]] ; then
-    #. /opt/intel/oneapi/compiler/2023.2.1/env/vars.sh
-    #. /opt/intel/oneapi/mpi/2021.18/env/vars.sh
     target=nimbus
     source $MODULESHOME/init/sh
+    module purge
 elif [[ -d /opt/spack-stack && -v SINGULARITY_CONTAINER ]]; then
     # We are in a container
     source /usr/lmod/lmod/init/$__ms_shell
